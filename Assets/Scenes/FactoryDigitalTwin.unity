@@ -1599,9 +1599,9 @@ MonoBehaviour:
   - zoneId: Packaging
     displayName: Packaging Zone
     focusTarget: {fileID: 2093114638}
-    cameraDistance: 16
-    cameraPitch: 40
-    cameraYaw: -35
+    cameraDistance: 15
+    cameraPitch: 48
+    cameraYaw: 40
     totalMachines: 8
     runningMachines: 7
     idleMachines: 1
@@ -1641,9 +1641,9 @@ MonoBehaviour:
   - zoneId: Inspection
     displayName: Inspection & QC
     focusTarget: {fileID: 1765899080}
-    cameraDistance: 14
-    cameraPitch: 36
-    cameraYaw: 25
+    cameraDistance: 13
+    cameraPitch: 54
+    cameraYaw: 165
     totalMachines: 5
     runningMachines: 4
     idleMachines: 0
@@ -1683,9 +1683,9 @@ MonoBehaviour:
   - zoneId: Storage
     displayName: Storage & Dispatch
     focusTarget: {fileID: 989961511}
-    cameraDistance: 22
-    cameraPitch: 42
-    cameraYaw: -45
+    cameraDistance: 20
+    cameraPitch: 48
+    cameraYaw: 55
     totalMachines: 6
     runningMachines: 5
     idleMachines: 1
