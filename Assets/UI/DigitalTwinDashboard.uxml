@@ -1,0 +1,348 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:dt="DigitalTwin">
+    <Style src="project://database/Assets/UI/DigitalTwinDashboard.uss" />
+
+    <ui:VisualElement name="RootOverlay" class="root-overlay" picking-mode="Ignore">
+
+        <!-- TOP NAVIGATION BAR -->
+        <ui:VisualElement name="TopNavBar" class="top-nav-bar">
+            <ui:VisualElement class="nav-group">
+                <ui:Button name="BtnHome" text="Home / Overview" class="nav-btn nav-btn--active" />
+                <ui:Button name="BtnInterior" text="Interior (Roof-Lift)" class="nav-btn" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="nav-divider" />
+
+            <ui:VisualElement class="nav-group">
+                <ui:Label text="ZONES" class="nav-section-label" />
+                <ui:Button name="BtnZoneAssembly" text="Assembly" class="nav-pill" />
+                <ui:Button name="BtnZonePackaging" text="Packaging" class="nav-pill" />
+                <ui:Button name="BtnZoneInspection" text="Inspection" class="nav-pill" />
+                <ui:Button name="BtnZoneStorage" text="Storage" class="nav-pill" />
+            </ui:VisualElement>
+
+            <ui:VisualElement class="nav-divider" />
+
+            <ui:VisualElement class="nav-group">
+                <ui:Label text="CCTV" class="nav-section-label" />
+                <ui:Button name="BtnCam01" text="CAM-01" class="nav-pill nav-pill--cam" />
+                <ui:Button name="BtnCam02" text="CAM-02" class="nav-pill nav-pill--cam" />
+                <ui:Button name="BtnCam03" text="CAM-03" class="nav-pill nav-pill--cam" />
+                <ui:Button name="BtnCam04" text="CAM-04" class="nav-pill nav-pill--cam" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- MAIN PANELS ROW -->
+        <ui:VisualElement name="PanelsRow" class="panels-row" picking-mode="Ignore">
+
+            <!-- LEFT: FACTORY OVERVIEW PANEL (Matches Test Ui.png left card) -->
+            <ui:VisualElement name="OverviewPanel" class="dashboard-panel dashboard-panel--left">
+                <!-- Header -->
+                <ui:VisualElement class="panel-header">
+                    <ui:VisualElement class="panel-header-left">
+                        <dt:DtIconElement name="OverviewHeaderIcon" icon-type="Factory" class="header-icon" />
+                        <ui:VisualElement class="status-dot status-dot--green" />
+                        <ui:Label name="OverviewHeaderTitle" text="Factory Overview" class="panel-title" />
+                    </ui:VisualElement>
+                    <ui:Button name="BtnCloseOverview" class="close-btn">
+                        <dt:DtIconElement icon-type="Close" class="close-icon" />
+                    </ui:Button>
+                </ui:VisualElement>
+
+                <!-- 4-Column KPI Strip -->
+                <ui:VisualElement class="card kpi-strip">
+                    <ui:VisualElement class="kpi-col">
+                        <dt:DtIconElement icon-type="FactoryBlue" class="kpi-icon" />
+                        <ui:Label name="KpiProductionValue" text="12,450 pcs" class="kpi-value" />
+                        <ui:Label text="Production" class="kpi-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-sep" />
+                    <ui:VisualElement class="kpi-col">
+                        <dt:DtIconElement icon-type="Gear" class="kpi-icon" />
+                        <ui:Label name="KpiEfficiencyValue" text="92%" class="kpi-value" />
+                        <ui:Label text="Efficiency" class="kpi-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-sep" />
+                    <ui:VisualElement class="kpi-col">
+                        <dt:DtIconElement icon-type="BoltAmber" class="kpi-icon" />
+                        <ui:Label name="KpiPowerValue" text="320 kW" class="kpi-value" />
+                        <ui:Label text="Power" class="kpi-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-sep" />
+                    <ui:VisualElement class="kpi-col">
+                        <dt:DtIconElement icon-type="Alert" class="kpi-icon" />
+                        <ui:Label name="KpiAlertsValue" text="2" class="kpi-value" />
+                        <ui:Label text="Active Alerts" class="kpi-label" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Production Progress -->
+                <ui:VisualElement class="card progress-card">
+                    <ui:VisualElement class="progress-header">
+                        <ui:Label text="Production Progress" class="card-title" />
+                        <ui:Label name="ProgressSummaryLabel" text="Today: 12,450 / 13,000 pcs (96%)" class="progress-sub" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="progress-track">
+                        <ui:VisualElement name="ProgressFill" class="progress-fill" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Machine Status Donut -->
+                <ui:VisualElement class="card machine-card">
+                    <ui:Label text="Machine Status" class="card-title" />
+                    <ui:VisualElement class="machine-body">
+                        <ui:VisualElement class="donut-wrap">
+                            <dt:DtDonutChartElement name="DonutChart" class="donut-chart" />
+                            <ui:VisualElement class="donut-center" picking-mode="Ignore">
+                                <ui:Label name="DonutTotalValue" text="22" class="donut-total" />
+                                <ui:Label text="Machines" class="donut-sub" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                        <ui:VisualElement class="legend-list">
+                            <ui:VisualElement class="legend-row">
+                                <ui:VisualElement class="legend-left">
+                                    <ui:VisualElement class="legend-swatch swatch--green" />
+                                    <ui:Label text="Running" class="legend-name" />
+                                </ui:VisualElement>
+                                <ui:Label name="LegendRunning" text="16" class="legend-count" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="legend-row">
+                                <ui:VisualElement class="legend-left">
+                                    <ui:VisualElement class="legend-swatch swatch--amber" />
+                                    <ui:Label text="Idle" class="legend-name" />
+                                </ui:VisualElement>
+                                <ui:Label name="LegendIdle" text="2" class="legend-count" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="legend-row">
+                                <ui:VisualElement class="legend-left">
+                                    <ui:VisualElement class="legend-swatch swatch--red" />
+                                    <ui:Label text="Fault" class="legend-name" />
+                                </ui:VisualElement>
+                                <ui:Label name="LegendFault" text="2" class="legend-count" />
+                            </ui:VisualElement>
+                            <ui:VisualElement class="legend-row">
+                                <ui:VisualElement class="legend-left">
+                                    <ui:VisualElement class="legend-swatch swatch--grey" />
+                                    <ui:Label text="Offline" class="legend-name" />
+                                </ui:VisualElement>
+                                <ui:Label name="LegendOffline" text="2" class="legend-count" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Zone Output Bar Chart -->
+                <ui:VisualElement class="card bar-card">
+                    <ui:VisualElement class="bar-title-row">
+                        <ui:Label text="Zone Output" class="card-title" />
+                        <ui:Label text="(pcs/hr)" class="card-unit" />
+                    </ui:VisualElement>
+                    <dt:DtBarChartElement name="ZoneBarChart" class="bar-chart" />
+                </ui:VisualElement>
+
+                <!-- Facility Tooltip, Occupancy & Real-Time Weather Footer -->
+                <ui:VisualElement class="card env-footer-card">
+                    <ui:VisualElement class="env-row">
+                        <ui:Label name="TooltipStatusLabel" text="Exterior Overview • Roof Intact" class="env-badge" />
+                        <ui:Label name="FootfallOccupancyLabel" text="Footfall: 148 | Occ: 42/60" class="env-meta" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="env-row env-row--bottom">
+                        <ui:VisualElement class="weather-left">
+                            <dt:DtIconElement name="WeatherIcon" icon-type="Weather" class="weather-icon" />
+                            <ui:Label name="WeatherValueLabel" text="Weather: Loading..." class="weather-text" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="env-row env-row--sub">
+                        <ui:Label name="IndoorSensorsLabel" text="Indoor: 24.6°C | 48% RH | AQI 34" class="env-meta" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- INTERIOR FACILITY INFO / REPORT PANEL (Shown in Interior / Roof-Lift View) -->
+            <ui:VisualElement name="InteriorReportPanel" class="dashboard-panel dashboard-panel--left">
+                <ui:VisualElement class="panel-header">
+                    <ui:VisualElement class="panel-header-left">
+                        <dt:DtIconElement icon-type="Factory" class="header-icon" />
+                        <ui:VisualElement class="status-dot status-dot--green" />
+                        <ui:Label text="Interior Facility Report" class="panel-title" />
+                    </ui:VisualElement>
+                    <ui:Button name="BtnCloseInterior" class="close-btn">
+                        <dt:DtIconElement icon-type="Close" class="close-icon" />
+                    </ui:Button>
+                </ui:VisualElement>
+
+                <!-- Roof & Lighting Status Strip -->
+                <ui:VisualElement class="card kpi-strip">
+                    <ui:VisualElement class="kpi-col">
+                        <dt:DtIconElement icon-type="FactoryBlue" class="kpi-icon" />
+                        <ui:Label name="InteriorRoofState" text="Lifted" class="kpi-value" />
+                        <ui:Label text="Roof Timeline" class="kpi-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-sep" />
+                    <ui:VisualElement class="kpi-col">
+                        <dt:DtIconElement icon-type="BoltAmber" class="kpi-icon" />
+                        <ui:Label name="InteriorLightsState" text="ON (6 Bays)" class="kpi-value" />
+                        <ui:Label text="lightSwitch" class="kpi-label" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="kpi-sep" />
+                    <ui:VisualElement class="kpi-col">
+                        <dt:DtIconElement icon-type="Gear" class="kpi-icon" />
+                        <ui:Label name="InteriorHvacState" text="9 Active" class="kpi-value" />
+                        <ui:Label text="HVAC Units" class="kpi-label" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Interior Bay Directory -->
+                <ui:VisualElement class="card">
+                    <ui:Label text="Single-Floor Interior Bays (Click to Inspect)" class="card-title" />
+                    <ui:VisualElement class="bay-list">
+                        <ui:Button name="BtnBayAssembly" class="bay-row">
+                            <ui:Label text="Assembly Zone" class="bay-name" />
+                            <ui:Label name="BaySummaryAssembly" text="16 Machines • 1,150 pcs/hr • Occ 14/20" class="bay-meta" />
+                        </ui:Button>
+                        <ui:Button name="BtnBayPackaging" class="bay-row">
+                            <ui:Label text="Packaging Zone" class="bay-name" />
+                            <ui:Label name="BaySummaryPackaging" text="8 Machines • 680 pcs/hr • Occ 10/15" class="bay-meta" />
+                        </ui:Button>
+                        <ui:Button name="BtnBayInspection" class="bay-row">
+                            <ui:Label text="Inspection &amp; QC" class="bay-name" />
+                            <ui:Label name="BaySummaryInspection" text="5 Machines • 520 pcs/hr • Occ 6/10" class="bay-meta" />
+                        </ui:Button>
+                        <ui:Button name="BtnBayStorage" class="bay-row">
+                            <ui:Label text="Storage &amp; Dispatch" class="bay-name" />
+                            <ui:Label name="BaySummaryStorage" text="6 Machines • 390 pcs/hr • Occ 8/12" class="bay-meta" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Environmental & Safety Report -->
+                <ui:VisualElement class="card">
+                    <ui:Label text="Environmental &amp; Safety Summary" class="card-title" />
+                    <ui:Label name="InteriorEnvSummary" text="Temp: 24.6°C  |  Humidity: 48% RH  |  AQI: 34 (Good)" class="report-line" />
+                    <ui:Label name="InteriorSafetySummary" text="Occupancy: 42 / 60  |  Footfall Today: 148  |  Active Alerts: 2" class="report-line" />
+                </ui:VisualElement>
+
+                <ui:Button name="BtnInteriorReturnHome" text="Return to Home (Close Roof)" class="nav-btn nav-btn--active report-home-btn" />
+            </ui:VisualElement>
+
+            <!-- RIGHT: ZONE / ASSEMBLY PANEL (Matches Test Ui.png right card) -->
+            <ui:VisualElement name="ZonePanel" class="dashboard-panel dashboard-panel--right">
+                <!-- Header -->
+                <ui:VisualElement class="panel-header">
+                    <ui:VisualElement class="panel-header-left">
+                        <dt:DtIconElement name="ZoneHeaderIcon" icon-type="Robot" class="header-icon" />
+                        <ui:VisualElement class="status-dot status-dot--green" />
+                        <ui:Label name="ZoneHeaderTitle" text="Assembly Zone" class="panel-title" />
+                    </ui:VisualElement>
+                    <ui:Button name="BtnCloseZone" class="close-btn">
+                        <dt:DtIconElement icon-type="Close" class="close-icon" />
+                    </ui:Button>
+                </ui:VisualElement>
+
+                <!-- 4-Column Machine Counts -->
+                <ui:VisualElement class="card zone-counts-strip">
+                    <ui:VisualElement class="zone-count-item">
+                        <dt:DtIconElement icon-type="Machine" class="zone-badge-icon" />
+                        <ui:VisualElement class="zone-count-text">
+                            <ui:Label name="ZoneTotalValue" text="16" class="zone-num" />
+                            <ui:Label text="Machines" class="zone-sub" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="zone-count-item">
+                        <dt:DtIconElement icon-type="PlayBadge" class="zone-badge-icon" />
+                        <ui:VisualElement class="zone-count-text">
+                            <ui:Label name="ZoneRunningValue" text="14" class="zone-num" />
+                            <ui:Label text="Running" class="zone-sub" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="zone-count-item">
+                        <dt:DtIconElement icon-type="PauseBadge" class="zone-badge-icon" />
+                        <ui:VisualElement class="zone-count-text">
+                            <ui:Label name="ZoneIdleValue" text="2" class="zone-num" />
+                            <ui:Label text="Idle" class="zone-sub" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="zone-count-item">
+                        <dt:DtIconElement icon-type="FaultBadge" class="zone-badge-icon" />
+                        <ui:VisualElement class="zone-count-text">
+                            <ui:Label name="ZoneFaultValue" text="0" class="zone-num" />
+                            <ui:Label text="Fault" class="zone-sub" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Production Rate + Sparkline -->
+                <ui:VisualElement class="card rate-card">
+                    <ui:VisualElement class="rate-left">
+                        <dt:DtIconElement icon-type="Cube" class="rate-cube-icon" />
+                        <ui:VisualElement class="rate-text-col">
+                            <ui:Label text="Production Rate" class="rate-title" />
+                            <ui:VisualElement class="rate-val-row">
+                                <ui:Label name="ZoneRateValue" text="1,150" class="rate-big" />
+                                <ui:Label text="pcs/hr" class="rate-unit" />
+                                <ui:Label name="ZoneRateDelta" text="▲ +3.8%" class="rate-delta" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <dt:DtSparklineElement name="ZoneSparkline" class="rate-sparkline" />
+                </ui:VisualElement>
+
+                <!-- 3-Column Sensor Cards -->
+                <ui:VisualElement class="sensors-row">
+                    <ui:VisualElement class="card sensor-card">
+                        <dt:DtIconElement icon-type="Thermometer" class="sensor-icon" />
+                        <ui:VisualElement class="sensor-text">
+                            <ui:Label text="Temp" class="sensor-label" />
+                            <ui:Label name="ZoneTempValue" text="28.4 °C" class="sensor-value" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="card sensor-card">
+                        <dt:DtIconElement icon-type="Pulse" class="sensor-icon" />
+                        <ui:VisualElement class="sensor-text">
+                            <ui:Label text="Vibration" class="sensor-label" />
+                            <ui:Label name="ZoneVibValue" text="0.12 mm/s" class="sensor-value" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="card sensor-card">
+                        <dt:DtIconElement icon-type="BoltGreen" class="sensor-icon" />
+                        <ui:VisualElement class="sensor-text">
+                            <ui:Label text="Power" class="sensor-label" />
+                            <ui:Label name="ZonePowerValue" text="6.8 kW" class="sensor-value" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <!-- Zone Occupancy Slider & Peak Hours -->
+                <ui:VisualElement class="card occupancy-card">
+                    <ui:VisualElement class="occ-header">
+                        <ui:Label name="ZoneOccupancyLabel" text="Occupancy: 14 / 20" class="occ-label" />
+                        <ui:Label name="ZonePeakHoursLabel" text="Peak: 10:00 - 14:00" class="occ-peak" />
+                    </ui:VisualElement>
+                    <ui:Slider name="ZoneOccupancySlider" low-value="0" high-value="20" value="14" class="occ-slider" />
+                </ui:VisualElement>
+
+                <!-- Output Trend Area Chart -->
+                <ui:VisualElement class="card trend-card">
+                    <ui:VisualElement class="trend-header">
+                        <ui:VisualElement class="trend-title-wrap">
+                            <dt:DtIconElement icon-type="BarChart" class="trend-icon" />
+                            <ui:Label name="TrendTitleLabel" text="Output Trend" class="card-title" />
+                        </ui:VisualElement>
+                        <ui:Button name="BtnTrendMode" text="Last 1 Hour  ▾" class="trend-pill-btn" />
+                    </ui:VisualElement>
+                    <dt:DtAreaChartElement name="ZoneTrendChart" class="trend-chart" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- BOTTOM CCTV FEED BANNER -->
+        <ui:VisualElement name="CctvBanner" class="cctv-banner">
+            <ui:VisualElement class="cctv-left">
+                <ui:VisualElement class="status-dot status-dot--red" />
+                <ui:Label name="CctvBannerLabel" text="LIVE CCTV: CAM-01 — Assembly Bay" class="cctv-text" />
+            </ui:VisualElement>
+            <ui:Button name="BtnCctvReturnHome" text="Return to Home" class="nav-btn nav-btn--active" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>
